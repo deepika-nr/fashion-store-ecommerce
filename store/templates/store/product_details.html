@@ -1,0 +1,217 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+{{ product.product_name }} | Fashion Store
+{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <div class="detail-layout">
+
+        <div class="detail-image">
+
+            {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.product_name }}"
+                >
+
+            {% else %}
+
+                <div class="image-placeholder">
+                    Fashion Store
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="detail-copy">
+
+            <p class="eyebrow">
+                {{ product.category }}
+            </p>
+
+            <h1>{{ product.product_name }}</h1>
+
+            <p class="price large">
+                ₹{{ product.price }}
+            </p>
+
+            <p>{{ product.description }}</p>
+
+            <p class="stock">
+
+                {% if product.quantity > 0 %}
+
+                    {{ product.quantity }} available
+
+                {% else %}
+
+                    Out of stock
+
+                {% endif %}
+
+            </p>
+
+            {% if product.quantity > 0 %}
+
+            <form
+                method="post"
+                action="{% url 'add_to_cart' product.id %}"
+            >
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn">
+                    Add to Cart
+                </button>
+
+            </form>
+
+            {% endif %}
+
+            <p class="rating">
+
+                {% if average_rating %}
+
+                    ★ {{ average_rating|floatformat:1 }} / 5
+                    · {{ review_count }} review(s)
+
+                {% else %}
+
+                    No reviews yet
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="review-section">
+
+        <h2>Customer Reviews</h2>
+
+        {% for review in reviews %}
+
+        <article class="review">
+
+            <strong>{{ review.customer.username }}</strong>
+
+            <span class="stars">
+
+                {% for i in "12345" %}
+
+                    {% if forloop.counter <= review.rating %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+
+                {% endfor %}
+
+            </span>
+
+            <p>{{ review.comment }}</p>
+
+            <small>
+                {{ review.created_date|date:"d M Y" }}
+            </small>
+
+
+            {% if user == review.customer %}
+
+            <form
+                method="post"
+                action="{% url 'delete_review' review.id %}"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="text-button danger"
+                >
+                    Delete My Review
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+            <p class="muted">No reviews yet.</p>
+
+        {% endfor %}
+
+
+        {% if user.is_authenticated and can_review %}
+
+        <form
+            class="form-card narrow"
+            method="post"
+            action="{% url 'submit_review' product.id %}"
+        >
+
+            {% csrf_token %}
+
+            <h3>Write Your Review</h3>
+
+            <label>Rating</label>
+
+            <select name="rating" required>
+
+                <option value="">Select rating</option>
+
+                <option value="1">1 Star</option>
+                <option value="2">2 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="5">5 Stars</option>
+
+            </select>
+
+            <label>Your Comment</label>
+
+            <textarea
+                name="comment"
+                rows="4"
+                required
+            >{% if existing_review %}{{ existing_review.comment }}{% endif %}</textarea>
+
+            <button type="submit" class="btn">
+                Submit Review
+            </button>
+
+        </form>
+
+        {% elif user.is_authenticated %}
+
+            <p class="muted">
+                You can review this product after purchasing it.
+            </p>
+
+        {% else %}
+
+            <p>
+                <a href="{% url 'login' %}">Login</a>
+                to review a purchased product.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

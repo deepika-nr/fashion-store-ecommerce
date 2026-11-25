@@ -1,0 +1,93 @@
+{% extends "store/base.html" %}
+
+{% block title %}My Orders | Fashion Store{% endblock %}
+
+{% block content %}
+
+<section class="section narrow">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">YOUR PURCHASES</p>
+
+        <h1>Order History</h1>
+
+    </div>
+
+
+    {% for order in orders %}
+
+    <article class="order-card">
+
+        <div class="order-top">
+
+            <h3>Order #{{ order.id }}</h3>
+
+            <span>
+                {{ order.order_date|date:"d M Y, h:i A" }}
+            </span>
+
+        </div>
+
+
+        <p>
+            <strong>Customer:</strong>
+            {{ order.customer_name }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ order.phone }}
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            {{ order.address }}
+        </p>
+
+        <p>
+            <strong>Payment:</strong>
+            {{ order.get_payment_method_display }}
+        </p>
+
+
+        <div class="order-items">
+
+            <strong>Products</strong>
+
+            {% for item in order.items.all %}
+
+                <p>
+                    {{ item.product_name }}
+                    × {{ item.quantity }}
+                    · ₹{{ item.price }} each
+                </p>
+
+            {% empty %}
+
+                <p class="muted">
+                    Product details are not available for this order.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <h3 class="price">
+            Total: ₹{{ order.total_amount }}
+        </h3>
+
+    </article>
+
+    {% empty %}
+
+        <p class="empty">
+            You have not placed any orders yet.
+        </p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

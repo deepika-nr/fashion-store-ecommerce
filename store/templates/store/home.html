@@ -1,0 +1,617 @@
+
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}
+Fashion Store | Discover Your Style
+{% endblock %}
+
+{% block content %}
+
+<style>
+.home-page {
+    background: #fffafb;
+    color: #392b32;
+}
+
+/* HERO BANNER */
+
+.new-hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 65px 8%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,244,248,.97) 0%,
+            rgba(255,244,248,.78) 48%,
+            rgba(255,244,248,.08) 100%
+        ),
+        url("/static/store/images/banner.png") center 15% / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-label {
+    color: #a34d70;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.15;
+    color: #603149;
+    margin: 18px 0;
+}
+
+.hero-content h1 em {
+    color: #b66c8a;
+    font-weight: normal;
+}
+
+.hero-content p {
+    color: #715c66;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.explore-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #773c59;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+/* CATEGORY SECTION */
+
+.styles-section {
+    padding: 65px 7%;
+    background: #fff7f9;
+}
+
+.styles-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.small-title {
+    color: #ae6885;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.styles-heading h2 {
+    font-family: Georgia, serif;
+    color: #63364d;
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 12px 0;
+}
+
+.styles-heading p {
+    color: #88747d;
+}
+
+.styles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.style-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 9px;
+    box-shadow: 0 7px 25px rgba(100,45,70,.08);
+    transition: .3s;
+}
+
+.style-card:hover {
+    transform: translateY(-7px);
+}
+
+.style-card a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.style-card img {
+    display: block;
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.style-card-info {
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.style-card-info h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #66364e;
+    margin: 0 0 8px;
+}
+
+.style-card-info p {
+    color: #a16d82;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* BOTTOM MESSAGE */
+
+.home-message {
+    text-align: center;
+    padding: 55px 20px;
+    background: #f5e3ea;
+}
+
+.home-message h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #66364e;
+}
+
+.home-message p {
+    color: #806675;
+    font-size: 14px;
+}
+
+.home-footer {
+    background: #563044;
+    color: #fff0f5;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+.home-footer p {
+    margin: 5px 0;
+}
+
+/* SEARCH RESULTS */
+
+.search-results-section {
+    padding: 55px 7%;
+    background: #fff7f9;
+}
+
+.search-results-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.search-results-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    color: #63364d;
+}
+
+.search-results-heading p {
+    color: #88747d;
+}
+
+.search-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.search-product-card {
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 7px 25px rgba(100,45,70,.08);
+}
+
+.search-product-image {
+    display: block;
+    height: 270px;
+    background: #fbeaf0;
+    overflow: hidden;
+}
+
+.search-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.search-product-info {
+    padding: 18px;
+}
+
+.search-product-info h3 {
+    font-family: Georgia, serif;
+    color: #63364d;
+    margin: 5px 0;
+}
+
+.search-product-info .price {
+    color: #773c59;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.search-product-info .category-name {
+    color: #ae6885;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.search-product-info .stock {
+    color: #806675;
+    font-size: 13px;
+}
+
+.search-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.search-actions .btn {
+    padding: 10px 12px;
+    background: #773c59;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.search-actions .btn-light {
+    background: #f5e3ea;
+    color: #63364d;
+}
+
+.search-empty {
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 8px;
+    color: #806675;
+    grid-column: 1 / -1;
+}
+
+.search-back {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.search-back a {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #773c59;
+    color: white;
+    border-radius: 5px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+    .styles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .new-hero {
+        min-height: 450px;
+        background-position: 60% 15%;
+    }
+}
+
+@media(max-width: 550px) {
+    .new-hero {
+        min-height: 420px;
+        padding: 45px 7%;
+        background-position: 62% 15%;
+    }
+
+    .hero-content {
+        max-width: 90%;
+    }
+
+    .hero-content h1 {
+        font-size: 39px;
+    }
+
+    .styles-section {
+        padding: 50px 5%;
+    }
+
+    .styles-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .style-card img {
+        height: 350px;
+    }
+
+    .search-product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-results-section {
+        padding: 40px 5%;
+    }
+}
+</style>
+
+<div class="home-page">
+
+    {% if search_query %}
+
+    <!-- SEARCH RESULTS -->
+
+    <section class="search-results-section">
+
+        <div class="search-results-heading">
+            <span class="small-title">SEARCH RESULTS</span>
+            <h2>Results for "{{ search_query }}"</h2>
+            <p>Find your favourite products at Fashion Store.</p>
+        </div>
+
+        <div class="search-product-grid">
+
+            {% for product in products %}
+
+            <article class="search-product-card">
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="search-product-image">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.product_name }}">
+                    {% else %}
+                        <img src="{% static 'store/images/banner.png' %}"
+                             alt="{{ product.product_name }}">
+                    {% endif %}
+
+                </a>
+
+                <div class="search-product-info">
+
+                    <p class="category-name">
+                        {{ product.category }}
+                    </p>
+
+                    <h3>{{ product.product_name }}</h3>
+
+                    <p class="price">₹{{ product.price }}</p>
+
+                    <p class="stock">
+                        {% if product.quantity > 0 %}
+                            In Stock
+                        {% else %}
+                            Out of Stock
+                        {% endif %}
+                    </p>
+
+                    <div class="search-actions">
+
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="btn">
+                            View Details
+                        </a>
+
+                        {% if product.quantity > 0 %}
+                        <form method="POST"
+                              action="{% url 'add_to_cart' product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-light">
+                                Add to Cart
+                            </button>
+                        </form>
+                        {% endif %}
+
+                    </div>
+
+                    {% if user.is_authenticated %}
+                    <form method="POST"
+                          action="{% url 'add_to_wishlist' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="btn btn-light"
+                                style="margin-top:10px;">
+                            ♡ Add to Wishlist
+                        </button>
+                    </form>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="search-empty">
+                <h3>No products found</h3>
+                <p>Try another product name or category.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="search-back">
+            <a href="{% url 'home' %}">Back to Home</a>
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <!-- HERO BANNER -->
+
+    <section class="new-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                THE NEW SEASON EDIT
+            </span>
+
+            <h1>
+                Elegance is<br>
+                <em>always in style.</em>
+            </h1>
+
+            <p>
+                Discover a beautiful world of fashion,
+                accessories and lifestyle essentials.
+                Find the style that speaks to you.
+            </p>
+
+            <a href="#favourite-styles" class="explore-btn">
+                Explore Styles
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SIX CATEGORY CARDS -->
+
+    <section class="styles-section" id="favourite-styles">
+
+        <div class="styles-heading">
+
+            <span class="small-title">
+                HANDPICKED FOR YOU
+            </span>
+
+            <h2>Your Favourite Styles</h2>
+
+            <p>
+                Choose your favourite collection and discover
+                something beautiful every day.
+            </p>
+
+        </div>
+
+        <div class="styles-grid">
+
+            <article class="style-card">
+                <a href="{% url 'category_products' 'Women' %}">
+                    <img
+                        src="{% static 'store/images/womens_fashion.jpg' %}"
+                        alt="Women's Fashion">
+                    <div class="style-card-info">
+                        <h3>Women's Fashion</h3>
+                        <p>Discover your everyday elegance</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="style-card">
+                <a href="{% url 'category_products' 'Men' %}">
+                    <img
+                        src="{% static 'store/images/mens_fashion.jpg' %}"
+                        alt="Men's Fashion">
+                    <div class="style-card-info">
+                        <h3>Men's Fashion</h3>
+                        <p>Modern looks for every occasion</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="style-card">
+                <a href="{% url 'category_products' 'Ethnic Collection' %}">
+                    <img
+                        src="{% static 'store/images/ethnic_collection.jpg' %}"
+                        alt="Ethnic Collection">
+                    <div class="style-card-info">
+                        <h3>Ethnic Collection</h3>
+                        <p>Celebrate timeless traditions</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="style-card">
+                <a href="{% url 'category_products' 'Footwear' %}">
+                    <img
+                        src="{% static 'store/images/footwear_collection.jpg' %}"
+                        alt="Footwear">
+                    <div class="style-card-info">
+                        <h3>Footwear</h3>
+                        <p>Step out in beautiful style</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="style-card">
+                <a href="{% url 'category_products' 'Accessories' %}">
+                    <img
+                        src="{% static 'store/images/accessories.jpg' %}"
+                        alt="Accessories">
+                    <div class="style-card-info">
+                        <h3>Accessories</h3>
+                        <p>Complete your look with elegance</p>
+                    </div>
+                </a>
+            </article>
+
+            <article class="style-card">
+                <a href="{% url 'category_products' 'Electronics' %}">
+                    <img
+                        src="{% static 'store/images/electronics.jpg' %}"
+                        alt="Electronics">
+                    <div class="style-card-info">
+                        <h3>Electronics</h3>
+                        <p>Explore modern everyday essentials</p>
+                    </div>
+                </a>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- BOTTOM MESSAGE -->
+
+    <section class="home-message">
+        <h2>Style That Feels Like You</h2>
+        <p>
+            Beautiful collections, thoughtful details
+            and inspiration for every moment.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer">
+        <p>Fashion Store</p>
+        <p>Discover your style. Love every look.</p>
+        <p>© 2026 Fashion Store. All rights reserved.</p>
+    </footer>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+Order Confirmed | Fashion Store
+{% endblock %}
+
+{% block content %}
+
+<section class="section auth-section">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <p class="eyebrow">THANK YOU</p>
+
+        <h1>Your Order Is Confirmed!</h1>
+
+        <p>
+            Thank you for shopping with Fashion Store.
+        </p>
+
+
+        <div class="success-details">
+
+            <p>
+                <strong>Order Number:</strong>
+                #{{ order.id }}
+            </p>
+
+            <p>
+                <strong>Name:</strong>
+                {{ order.customer_name }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ order.phone }}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                {{ order.address }}
+            </p>
+
+            <p>
+                <strong>Payment:</strong>
+                {{ order.get_payment_method_display }}
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹{{ order.total_amount }}
+            </p>
+
+        </div>
+
+
+        <a href="{% url 'order_history' %}" class="btn">
+            View My Orders
+        </a>
+
+        <br>
+
+        <a href="{% url 'home' %}" class="back-link">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

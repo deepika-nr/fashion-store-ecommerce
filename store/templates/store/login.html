@@ -1,0 +1,46 @@
+{% extends "store/base.html" %}
+
+{% block title %}Login | Fashion Store{% endblock %}
+
+{% block content %}
+
+<section class="section auth-section">
+
+    <form method="post" class="form-card narrow">
+
+        {% csrf_token %}
+
+        <p class="eyebrow">WELCOME BACK</p>
+
+        <h1>Login</h1>
+
+        <label>Username</label>
+
+        <input
+            type="text"
+            name="username"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            required
+        >
+
+        <button type="submit" class="btn full">
+            Login
+        </button>
+
+        <p class="form-note">
+            New here?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+
+    </form>
+
+</section>
+
+{% endblock %}

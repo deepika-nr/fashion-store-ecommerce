@@ -1,0 +1,32 @@
+{% extends "store/base.html" %}
+
+{% block title %}Register | Fashion Store{% endblock %}
+
+{% block content %}
+
+<section class="section auth-section">
+
+    <form method="post" class="form-card narrow">
+
+        {% csrf_token %}
+
+        <p class="eyebrow">JOIN OUR WORLD</p>
+
+        <h1>Create Account</h1>
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn full">
+            Register
+        </button>
+
+        <p class="form-note">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </form>
+
+</section>
+
+{% endblock %}

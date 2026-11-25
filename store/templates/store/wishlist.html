@@ -1,0 +1,99 @@
+{% extends "store/base.html" %}
+
+{% block title %}My Wishlist | Fashion Store{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">SAVED WITH LOVE</p>
+
+        <h1>My Wishlist</h1>
+
+    </div>
+
+
+    <div class="product-grid">
+
+        {% for item in wishlist_items %}
+
+        <article class="product-card">
+
+            <a
+                class="product-image"
+                href="{% url 'product_detail' item.product.id %}"
+            >
+
+                {% if item.product.image %}
+
+                    <img
+                        src="{{ item.product.image.url }}"
+                        alt="{{ item.product.product_name }}"
+                    >
+
+                {% else %}
+
+                    <div class="image-placeholder">
+                        Fashion Store
+                    </div>
+
+                {% endif %}
+
+            </a>
+
+
+            <div class="product-info">
+
+                <p class="category">
+                    {{ item.product.category }}
+                </p>
+
+                <h3>{{ item.product.product_name }}</h3>
+
+                <p class="price">
+                    ₹{{ item.product.price }}
+                </p>
+
+                <a
+                    class="btn btn-light"
+                    href="{% url 'product_detail' item.product.id %}"
+                >
+                    View Details
+                </a>
+
+
+                <form
+                    method="post"
+                    action="{% url 'remove_from_wishlist' item.product.id %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="text-button danger"
+                    >
+                        Remove
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+            <p class="empty">
+                Your wishlist is empty.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

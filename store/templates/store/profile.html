@@ -1,0 +1,57 @@
+{% extends "store/base.html" %}
+
+{% block title %}My Profile | Fashion Store{% endblock %}
+
+{% block content %}
+
+<section class="section auth-section">
+
+    <form method="post" class="form-card narrow">
+
+        {% csrf_token %}
+
+        <p class="eyebrow">YOUR ACCOUNT</p>
+
+        <h1>My Profile</h1>
+
+        <label>Username</label>
+
+        <input
+            type="text"
+            value="{{ user.username }}"
+            disabled
+        >
+
+        <label>First Name</label>
+
+        <input
+            type="text"
+            name="first_name"
+            value="{{ user.first_name }}"
+        >
+
+        <label>Last Name</label>
+
+        <input
+            type="text"
+            name="last_name"
+            value="{{ user.last_name }}"
+        >
+
+        <label>Email</label>
+
+        <input
+            type="email"
+            name="email"
+            value="{{ user.email }}"
+        >
+
+        <button type="submit" class="btn full">
+            Save Changes
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

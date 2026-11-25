@@ -1,0 +1,196 @@
+
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}
+{{ selected_category }} | Fashion Store
+{% endblock %}
+
+{% block content %}
+
+<style>
+.category-page {
+    background: #fffafb;
+    padding: 50px 7%;
+    min-height: 70vh;
+}
+
+.category-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.category-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    color: #63364d;
+}
+
+.category-heading p {
+    color: #88747d;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(100,45,70,.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.product-info h3 {
+    color: #63364d;
+    font-family: Georgia, serif;
+}
+
+.product-price {
+    color: #a34d70;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.product-info p {
+    color: #806675;
+}
+
+.product-info a,
+.product-info button {
+    display: inline-block;
+    padding: 10px 13px;
+    margin: 5px 3px 0 0;
+    border: none;
+    border-radius: 5px;
+    background: #773c59;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.no-products {
+    text-align: center;
+    padding: 40px;
+    color: #806675;
+}
+
+.back-home {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 0;
+    padding: 12px 25px;
+    background: #773c59;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+@media(max-width: 800px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 550px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="category-page">
+
+    <div class="category-heading">
+        <h1>{{ selected_category }}</h1>
+        <p>Explore our beautiful collection.</p>
+    </div>
+
+    {% if products %}
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <a href="{% url 'product_detail' product.id %}">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+                {% else %}
+                    <img src="{% static 'store/images/banner.png' %}" alt="{{ product.product_name }}">
+                {% endif %}
+            </a>
+
+            <div class="product-info">
+
+                <h3>{{ product.product_name }}</h3>
+
+                <p class="product-price">₹{{ product.price }}</p>
+
+                <p>{{ product.description|truncatewords:20 }}</p>
+
+                {% if product.quantity > 0 %}
+
+                    <p style="color:green;">In Stock</p>
+
+                    <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Add to Cart</button>
+                    </form>
+
+                {% else %}
+
+                    <p style="color:red;">Out of Stock</p>
+
+                {% endif %}
+
+                <a href="{% url 'product_detail' product.id %}">
+                    View Details
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST" action="{% url 'add_to_wishlist' product.id %}">
+                        {% csrf_token %}
+                        <button type="submit">♡ Wishlist</button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-products">
+        <h2>No products available yet.</h2>
+        <p>Please check back later for new products.</p>
+    </div>
+
+    {% endif %}
+
+    <a class="back-home" href="{% url 'home' %}">
+        ← Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

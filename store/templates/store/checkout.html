@@ -1,0 +1,78 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+Checkout | Fashion Store
+{% endblock %}
+
+{% block content %}
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">ALMOST YOURS</p>
+
+        <h1>Checkout</h1>
+
+        <p>Enter your delivery details below.</p>
+
+    </div>
+
+
+    <form method="post" class="form-card narrow">
+
+        {% csrf_token %}
+
+        <label>Full Name</label>
+
+        <input
+            type="text"
+            name="name"
+            value="{{ user.get_full_name }}"
+            required
+        >
+
+
+        <label>Phone Number</label>
+
+        <input
+            type="tel"
+            name="phone"
+            maxlength="15"
+            required
+        >
+
+
+        <label>Delivery Address</label>
+
+        <textarea
+            name="address"
+            rows="4"
+            required
+        ></textarea>
+
+
+        <label>Payment Method</label>
+
+        <select name="payment" required>
+
+            <option value="COD">
+                Cash on Delivery
+            </option>
+
+            <option value="UPI">
+                UPI
+            </option>
+
+        </select>
+
+
+        <button type="submit" class="btn full">
+            Place Order
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}
