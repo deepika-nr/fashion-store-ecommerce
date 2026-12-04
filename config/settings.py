@@ -1,13 +1,16 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Replace this with a newly generated Django secret key.
-SECRET_KEY = "YOUR_NEW_DJANGO_SECRET_KEY"
+# Security settings
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 DEBUG = True
+
 ALLOWED_HOSTS = []
 
+# Installed applications
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -18,6 +21,7 @@ INSTALLED_APPS = [
     "store",
 ]
 
+# Middleware
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -30,6 +34,7 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "config.urls"
 
+# Templates
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -53,7 +58,7 @@ DATABASES = {
         "ENGINE": "django.db.backends.mysql",
         "NAME": "fashion_store",
         "USER": "root",
-        "PASSWORD": "Ashu@2004",
+        "PASSWORD": os.environ["DB_PASSWORD"],
         "HOST": "localhost",
         "PORT": "3306",
         "OPTIONS": {
@@ -62,6 +67,7 @@ DATABASES = {
     }
 }
 
+# Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -77,22 +83,24 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# Language and time zone
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "Asia/Kolkata"
 
 USE_I18N = True
+
 USE_TZ = True
 
 # Static files
-STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_URL = "static/"
 
-# Uploaded media files
+STATICFILES_DIRS = []
+
+# Media files
 MEDIA_URL = "/media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
 
+# Default primary key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "home"
-LOGOUT_REDIRECT_URL = "home"
